@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <title>Predict Math Score</title>
+     <style>
+        body {
+            padding-top: 56px; /* Adjust based on navbar height */
+            background-color: #f8f9fa; /* Light grey background */
+        }
+        .form-section {
+            background-color: #ffffff; /* White background for the form */
+            padding: 2rem;
+            margin-top: 2rem;
+            border-radius: .5rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, .075);
+        }
+         .prediction-result {
+            margin-top: 1.5rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+         }
+    </style>
+  </head>
+  <body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/">ML Predictor</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="/">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="{{ url_for('predict_datapoint') }}">Predict</a> 
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="form-section">
+                    <h2 class="mb-4 text-center">Predict Student's Math Score</h2>
+                    <p class="text-center text-muted mb-4">Enter the student's details below.</p>
+                    
+                    <form action="{{ url_for('predict_datapoint') }}" method="post">
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="gender" class="form-label">Gender</label>
+                                <select class="form-select" name="gender" id="gender" required>
+                                    <option value="" selected disabled>Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="race_ethnicity" class="form-label">Race/Ethnicity</label>
+                                <select class="form-select" name="race_ethnicity" id="race_ethnicity" required>
+                                    <option value="" selected disabled>Select Group</option>
+                                    <option value="group A">Group A</option>
+                                    <option value="group B">Group B</option>
+                                    <option value="group C">Group C</option>
+                                    <option value="group D">Group D</option>
+                                    <option value="group E">Group E</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="parental_level_of_education" class="form-label">Parental Education</label>
+                                <select class="form-select" name="parental_level_of_education" id="parental_level_of_education" required>
+                                    <option value="" selected disabled>Select Education Level</option>
+                                    <option value="associate's degree">Associate's Degree</option>
+                                    <option value="bachelor's degree">Bachelor's Degree</option>
+                                    <option value="high school">High School</option>
+                                    <option value="master's degree">Master's Degree</option>
+                                    <option value="some college">Some College</option>
+                                    <option value="some high school">Some High School</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="lunch" class="form-label">Lunch Type</label>
+                                <select class="form-select" name="lunch" id="lunch" required>
+                                    <option value="" selected disabled>Select Lunch Type</option>
+                                    <option value="free/reduced">Free/Reduced</option>
+                                    <option value="standard">Standard</option>
+                                </select>
+                            </div>
+                        </div>
+
+                         <div class="row mb-3">
+                             <div class="col-md-6">
+                                <label for="test_preparation_course" class="form-label">Test Preparation Course</label>
+                                <select class="form-select" name="test_preparation_course" id="test_preparation_course" required>
+                                     <option value="" selected disabled>Select Course Status</option>
+                                    <option value="none">None</option>
+                                    <option value="completed">Completed</option>
+                                </select>
+                            </div>
+                         </div>
+                        
+                        <hr class="my-4">
+                        <h4 class="mb-3 text-center">Enter Scores (0-100)</h4>
+
+                        <div class="row mb-3 justify-content-center">
+                             <div class="col-md-5">
+                                <label for="reading_score" class="form-label">Reading Score</label>
+                                <input type="number" class="form-control" id="reading_score" name="reading_score" placeholder="e.g., 75" min="0" max="100" required>
+                            </div>
+
+                            <div class="col-md-5">
+                                <label for="writing_score" class="form-label">Writing Score</label>
+                                <input type="number" class="form-control" id="writing_score" name="writing_score" placeholder="e.g., 80" min="0" max="100" required>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 col-6 mx-auto mt-4">
+                            <button type="submit" class="btn btn-success btn-lg">Predict Math Score</button>
+                        </div>
+                    </form>
+
+                    {% if results %}
+                    <div class="prediction-result text-center text-success mt-4">
+                        Predicted Math Score: {{ results }}
+                    </div>
+                    {% endif %}
+
+                    {% if error_message %}
+                    <div class="alert alert-danger mt-4" role="alert">
+                        Error: {{ error_message }}
+                    </div>
+                    {% endif %}
+
+                </div> </div> </div> </div> <footer class="py-4 bg-light mt-auto">
+        <div class="container-fluid px-4">
+            <div class="d-flex align-items-center justify-content-between small">
+                <div class="text-muted">Copyright &copy; https://github.com/gulaag 2025</div>
+                <div>
+                    <a href="#">Privacy Policy</a>
+                    &middot;
+                    <a href="#">Terms &amp; Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+
+  </body>
+</html>
